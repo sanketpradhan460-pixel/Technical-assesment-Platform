@@ -5,7 +5,7 @@ from alembic import context
 
 from app.core.config import settings
 from app.database.base import Base
-from app.models import User 
+from app.models import User ,Assessment, Question
 
 config = context.config
 
