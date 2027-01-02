@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import String, Integer, Boolean, DateTime
 from sqlalchemy.orm import Mapped, mapped_column
-
+from sqlalchemy.orm import relationship
 from app.database.base import Base
 
 
@@ -58,6 +58,11 @@ class User(Base):
         default=lambda: datetime.now(timezone.utc),
         onupdate=lambda: datetime.now(timezone.utc),
         nullable=False
+    )
+    created_assessments = relationship(
+    "Assessment",
+    back_populates="examiner",
+    cascade="save-update, merge"
     )
 
     def __repr__(self):
